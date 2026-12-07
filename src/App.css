@@ -1,0 +1,503 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f1f2f5;
+  color: #1d1d1f;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app {
+  min-width: 1340px;
+  padding: 0 24px 48px;
+}
+
+/* ───────── 상단 바 ───────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -24px 24px;
+  padding: 14px 32px;
+  background: rgb(255 255 255 / 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e6e7eb;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #fff0ef;
+  font-size: 22px;
+}
+
+.brand strong {
+  display: block;
+  font-size: 17px;
+}
+
+.brand small {
+  color: #8a8d96;
+  font-size: 13px;
+}
+
+.btn-primary {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #1d1d1f;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  transition: transform 0.1s, background 0.15s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #000;
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn-ghost {
+  padding: 6px 12px;
+  border: 1px solid #e1e2e6;
+  border-radius: 8px;
+  background: #fff;
+  color: #666;
+  font-size: 13px;
+}
+
+.btn-ghost:hover {
+  background: #f6f6f8;
+}
+
+/* ───────── 입력 영역 ───────── */
+.editor {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+  max-width: 1290px;
+  margin: 0 auto 32px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e8e9ed;
+  border-radius: 16px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-menu textarea {
+  flex: 1;
+  min-height: 420px;
+}
+
+.hint {
+  margin: -6px 0 0;
+  color: #8a8d96;
+  font-size: 13px;
+}
+
+.hint code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #f3f4f6;
+  color: #444;
+  font-size: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.field > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+}
+
+.field em {
+  margin-left: 6px;
+  font-style: normal;
+  font-weight: 400;
+  color: #9a9da5;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.panel textarea,
+.panel input:not([type='checkbox']) {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+  padding: 10px 12px;
+  border: 1px solid #e1e2e6;
+  border-radius: 10px;
+  background: #fafbfc;
+  resize: vertical;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.panel textarea:focus,
+.panel input:focus {
+  outline: none;
+  border-color: #1d1d1f;
+  background: #fff;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid #e1e2e6;
+  border-radius: 999px;
+  background: #fff;
+  color: #444;
+  font-size: 13px;
+}
+
+.swatch i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.swatch.active {
+  border-color: var(--c);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 25%, transparent);
+  font-weight: 700;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #444;
+  cursor: pointer;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  accent-color: #1d1d1f;
+}
+
+/* ───────── 식단표 (이 영역이 이미지로 저장됨) ───────── */
+.preview {
+  display: flex;
+  justify-content: center;
+}
+
+.board {
+  --accent: #ff7b7b;
+  --accent-strong: #e5484d;
+  --accent-soft: #fff0ee;
+  --bg: #fffaf7;
+
+  width: 1290px;
+  padding: 40px 36px 36px;
+  background: var(--bg);
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.08);
+}
+
+.theme-green {
+  --accent: #3aa76d;
+  --accent-strong: #1f8a4f;
+  --accent-soft: #eaf7f0;
+  --bg: #f8fcf9;
+}
+
+.theme-blue {
+  --accent: #4f86f7;
+  --accent-strong: #2560e0;
+  --accent-soft: #edf3ff;
+  --bg: #f8faff;
+}
+
+.theme-mustard {
+  --accent: #f0a32e;
+  --accent-strong: #c27400;
+  --accent-soft: #fff5e3;
+  --bg: #fffcf5;
+}
+
+.theme-purple {
+  --accent: #9b7bf0;
+  --accent-strong: #7149d9;
+  --accent-soft: #f3efff;
+  --bg: #fbfaff;
+}
+
+/* 머리말 */
+.board-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent-strong);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+.board-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* 요일 카드 */
+.days {
+  display: grid;
+  column-gap: 16px;
+  row-gap: 0;
+}
+
+.day-card {
+  display: grid;
+  grid-template-rows: subgrid;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 6px 18px rgb(0 0 0 / 0.05);
+}
+
+.day-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 10px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.day-head strong {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.day-head span {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.day-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 300px;
+  margin: 0;
+  padding: 26px 12px;
+  list-style: none;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #2b2b2e;
+}
+
+.day-main li.star {
+  margin-bottom: 6px;
+  color: var(--accent-strong);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.day-main li.star::after {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin: 8px auto 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+.day-extra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 58px;
+  padding: 10px;
+  border-top: 1px dashed color-mix(in srgb, var(--accent) 40%, transparent);
+  background: var(--accent-soft);
+  font-size: 16px;
+  font-weight: 600;
+  color: #3a3a3d;
+}
+
+.day-extra + .day-extra {
+  background: color-mix(in srgb, var(--accent-soft) 55%, #fff);
+}
+
+.extra-icon {
+  font-size: 18px;
+}
+
+/* 안내 */
+.info {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.notice,
+.rules {
+  padding: 22px 26px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 6px 18px rgb(0 0 0 / 0.05);
+}
+
+.notice h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  color: var(--accent-strong);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.notice ul {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+}
+
+.kv {
+  display: flex;
+  gap: 12px;
+}
+
+.kv .k {
+  min-width: 132px;
+  color: #6b6e76;
+  font-weight: 600;
+}
+
+.kv .v {
+  color: #1d1d1f;
+  font-weight: 700;
+}
+
+.note {
+  margin-top: 4px;
+  color: #8a8d96;
+  font-size: 14px;
+}
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 16px;
+}
+
+.rule .k {
+  color: #6b6e76;
+  font-weight: 600;
+}
+
+.rule .v {
+  color: var(--accent-strong);
+  font-weight: 800;
+}
